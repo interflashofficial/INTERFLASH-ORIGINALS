@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>INTERFLASH</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: black;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        h1 {
+            margin-top: 40px;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        .flash {
+            color: #0033cc;
+        }
+
+        .box {
+            margin-top: 40px;
+            text-align: center;
+            display: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 22px;
+            font-size: 16px;
+            background-color: #0033cc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>INTER<span class="flash">FLASH</span></h1>
+
+    <div class="box" id="installBox">
+        <p>📲 Phone එකට add කරන්න</p>
+        <button id="installBtn">Add to Home Screen</button>
+    </div>
+
+<script>
+let deferredPrompt;
+const box = document.getElementById("installBox");
+const btn = document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    box.style.display = "block";
+});
+
+btn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+        box.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
